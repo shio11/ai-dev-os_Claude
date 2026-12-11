@@ -45,6 +45,7 @@ JavaScript: read the same common files under ~/.claude/docs/ai-dev-os-rules-java
 <!-- Your project's custom rules — these are always high-value because
      the AI cannot infer them from training data -->
 - Python: ~/.claude/docs/guidelines/project-specific/python-windows.md
+- LoRA（画像生成モデルの学習）: ~/.claude/docs/guidelines/lora/lora-character.md
 
 ## Quality Workflow
 
