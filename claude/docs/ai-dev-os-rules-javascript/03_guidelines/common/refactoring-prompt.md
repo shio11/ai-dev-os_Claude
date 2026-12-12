@@ -9,7 +9,7 @@ A prompt template for making guideline-based decisions when improving existing c
 ```markdown
 Please refactor the following code.
 
-## Refactoring Decision Criteria (02_decision-criteria/abstraction.md)
+## Refactoring Decision Criteria (../../../ai-dev-os/02_decision-criteria/abstraction.md)
 
 ### Refactoring You Should Do
 1. **3+ places of duplication** → Extract into factory functions or helper functions

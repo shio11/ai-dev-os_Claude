@@ -15,7 +15,7 @@ Please design the following feature.
 - What problem does this feature solve
 - Who is affected and what is the expected outcome
 
-### 2. Architecture Decisions (02_decision-criteria/architecture.md)
+### 2. Architecture Decisions (../../../ai-dev-os/02_decision-criteria/architecture.md)
 
 #### Data Flow Design
 - Loading method (ESM served by Python / classic script in a generated HTML)
@@ -36,7 +36,7 @@ Design the file structure following project-structure.md:
 - [ ] No secrets or credentials in JS or HTML
 - [ ] Handling of sensitive data shown on screen
 
-### 5. Error Handling Design (02_decision-criteria/error-strategy.md)
+### 5. Error Handling Design (../../../ai-dev-os/02_decision-criteria/error-strategy.md)
 - List and classify possible errors (System / Application / User)
 - Display method for each error
 - Identify retryable errors
@@ -59,8 +59,8 @@ Design the file structure following project-structure.md:
 - [ ] Edge case testing
 
 ### Requires Decision
-- [ ] Can existing common patterns be reused (02_decision-criteria/abstraction.md)
-- [ ] Is introducing new technology/libraries needed (02_decision-criteria/technology-selection.md)
+- [ ] Can existing common patterns be reused (../../../ai-dev-os/02_decision-criteria/abstraction.md)
+- [ ] Is introducing new technology/libraries needed (../../../ai-dev-os/02_decision-criteria/technology-selection.md)
 
 ## Output Format
 

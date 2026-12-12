@@ -41,7 +41,9 @@ copy_with_backup() {
 }
 
 command -v git >/dev/null || { echo "git が見つかりません" >&2; exit 1; }
-command -v jq >/dev/null || echo "警告: jq が見つかりません。hooks が動作しません。" >&2
+command -v jq >/dev/null || echo "警告: jq が見つかりません。PostToolUse の hooks が動作しません。" >&2
+command -v pwsh >/dev/null || command -v powershell >/dev/null || command -v powershell.exe >/dev/null \
+  || echo "警告: PowerShell が見つかりません。UserPromptSubmit・PreToolUse の hooks（hooks/*.ps1）が動作しません。" >&2
 
 mkdir -p "$CLAUDE_HOME"
 echo "インストール先: $CLAUDE_HOME"
@@ -53,6 +55,10 @@ done
 (cd "$SRC/docs" && find . -type f) | while read -r rel; do
   rel="${rel#./}"
   copy_with_backup "$SRC/docs/$rel" "$CLAUDE_HOME/docs/$rel"
+done
+
+for f in "$SRC"/hooks/*; do
+  copy_with_backup "$f" "$CLAUDE_HOME/hooks/$(basename "$f")"
 done
 
 for dir in "$SRC"/skills/*/; do

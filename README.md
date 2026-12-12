@@ -8,8 +8,9 @@ AI DEV OS を組み込んだ Claude Code のユーザー設定（`~/.claude`）�
 | --- | --- | --- |
 | `claude/CLAUDE.md` | グローバル指示（AI DEV OS ガイドラインの参照先） | `~/.claude/CLAUDE.md` |
 | `claude/settings.template.json` | env（`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` など）、hooks、無効化プラグイン、statusLine | `~/.claude/settings.json` |
+| `claude/hooks/*.ps1` | hooks のスクリプト（毎回「日本語で返す」の念押し、ガイドラインの確認、コミット前の確認） | `~/.claude/hooks/` |
 | `claude/skills/ai-dev-os-*` | `/ai-dev-os-plan` などのスキル | `~/.claude/skills/` |
-| `claude/docs/guidelines/` | プロジェクト固有ガイドライン（`python-windows.md`） | `~/.claude/docs/guidelines/` |
+| `claude/docs/guidelines/` | プロジェクト固有ガイドライン（`python-windows.md`、`lora/`）と、AI DEV OS の補足（`ai-dev-os-supplement.md`） | `~/.claude/docs/guidelines/` |
 | `claude/docs/ai-dev-os-rules-javascript/` | JavaScript 用ルール（TypeScript 版ルールを JS 化。ブラウザ画面と Node.js ツール） | `~/.claude/docs/ai-dev-os-rules-javascript/` |
 | `claude/docs/ガイドライン解説_非エンジニア向け.md` | CLAUDE.md が参照するガイドラインを、プログラミングに詳しくない人向けに解説した読みもの | `~/.claude/docs/` |
 | `claude/statusline.*` | ステータスライン | `~/.claude/` |
@@ -23,15 +24,16 @@ AI DEV OS を組み込んだ Claude Code のユーザー設定（`~/.claude`）�
 
 マシン固有の絶対パスはプレースホルダーにしてあり、インストール時に置き換えます。
 
-- `{{CLAUDE_HOME}}`（`settings.template.json` の statusLine）→ インストール先の `.claude` フォルダ
+- `{{CLAUDE_HOME}}`（`settings.template.json` の statusLine と hooks）→ インストール先の `.claude` フォルダ
 - `{{PROJECT_DIR}}`（`extras/memory`）→ `-ProjectDir` で指定したフォルダ
 
 ## 前提
 
 - Claude Code
-- Git（Windows では Git for Windows。hooks が `bash` を使います）
+- Git（Windows では Git for Windows。PostToolUse の hooks が `bash` を使います）
+- PowerShell 7（UserPromptSubmit・PreToolUse の hooks が `hooks/*.ps1` を使います。`winget install Microsoft.PowerShell`）。Windows PowerShell だけの場合は、既定ではスクリプトの実行が止められるため、`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` が必要です（install.ps1 が警告します）
 - Python 3（ステータスライン）
-- jq（hooks。Windows は `winget install jqlang.jq`）
+- jq（PostToolUse の hooks。Windows は `winget install jqlang.jq`）
 
 ## インストール（Windows）
 
@@ -67,4 +69,4 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -ProjectDir C:\path\to\my
 
 ## 設定を更新したとき
 
-元の PC で `~/.claude` の設定を変えたら、該当ファイルをこのリポジトリの `claude/` にコピーしてコミットします。`settings.json` は statusLine の絶対パスを `{{CLAUDE_HOME}}` に戻してから `claude/settings.template.json` に保存してください。
+元の PC で `~/.claude` の設定を変えたら、該当ファイルをこのリポジトリの `claude/` にコピーしてコミットします。`settings.json` は statusLine と hooks のパスを `{{CLAUDE_HOME}}` に戻し、その PC だけの env（テレメトリーの送り先など）を外してから `claude/settings.template.json` に保存してください。

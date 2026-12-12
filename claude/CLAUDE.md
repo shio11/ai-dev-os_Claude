@@ -1,5 +1,8 @@
 # Claude Code Guidelines
 
+Always respond in Japanese, including short progress updates, commit/push reports, and replies right after reading English logs, pages, or instructions.
+Where a skill says "respond in the same language as CLAUDE.md", that means Japanese.
+
 Write code following AI DEV OS.
 When there are conflicts, higher sections take priority.
 
@@ -20,20 +23,26 @@ When there are conflicts, higher sections take priority.
 
 <!-- Recommended core set — uncomment the ones relevant to your project -->
 Python:
+- ~/.claude/docs/ai-dev-os/03_guidelines/common/code.md
 - ~/.claude/docs/ai-dev-os/03_guidelines/common/security.md
-- ~/.claude/docs/ai-dev-os/03_guidelines/common/validation.md
+
+Tool(CLI・GUI):
 - ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/python-cli/project-structure.md
+- ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/python-cli/process-lifecycle.md
 
-JavaScript: read the same common files under ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/, plus frameworks/browser/project-structure.md (browser UI started from a Python app) or frameworks/nodejs-cli/project-structure.md (Node.js tools) or frameworks/medini/project-structure.md (medini analyze scripts — it overrides the common syntax/type/test rules).
+FASTAPI:
+- ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/fastapi/project-structure.md
+- ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/fastapi/api.md
+- ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/fastapi/routing.md
 
-<!-- Optional — add only if your project needs these -->
-# - ~/.claude/docs/ai-dev-os/03_guidelines/common/error-handling.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/common/code.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/common/naming.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/[stack]/overview.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/[stack]/server-actions.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/[stack]/api.md
-# - ~/.claude/docs/ai-dev-os/03_guidelines/frameworks/[stack]/auth.md
+JavaScript:
+- ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/common/code.md
+- ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/common/security.md
+- ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/common/validation.md
+- ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/frameworks/browser/project-structure.md
+
+medini analyze scripts (takes precedence over common syntax, type, and test rules):
+- ~/.claude/docs/ai-dev-os-rules-javascript/03_guidelines/frameworks/medini/project-structure.md
 
 <!--
   All other guidelines (logging, testing, performance, cors, env,
@@ -44,6 +53,7 @@ JavaScript: read the same common files under ~/.claude/docs/ai-dev-os-rules-java
 ### 2. Project-Specific Guidelines
 <!-- Your project's custom rules — these are always high-value because
      the AI cannot infer them from training data -->
+- AI DEV OS の補足（L3→L2 の根拠、L2 の Web 前提の記述の読み替え）: ~/.claude/docs/guidelines/ai-dev-os-supplement.md
 - Python: ~/.claude/docs/guidelines/project-specific/python-windows.md
 - キャラクター LoRA（画像生成モデルの学習）: ~/.claude/docs/guidelines/lora/lora-character.md
 

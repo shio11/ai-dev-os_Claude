@@ -17,6 +17,7 @@ ai-dev-os の Python ガイドラインに無い、または補うルール。�
 ## 起動とエントリーポイント
 - 利用者が起動するファイルは、アプリのフォルダ直下（pyproject.toml・`src/` と同じ階層。例: `Functional_safety_assistant_tool/main.py`）の `main.py` とし、そのフォルダで `uv run main.py` で起動する。上位のフォルダ（my-python-app など）には置かない。ソースは frameworks/python-cli/project-structure.md のとおり `src/{package}/` に置く。
 - `main.py` には処理を書かない。`src` を import の検索先に加え、パッケージの `main()` を呼ぶだけにする（パッケージをインストールせずに起動できるようにするため）。
+- この直下の `main.py`（起動するだけのファイル）は、frameworks/python-cli/project-structure.md の `src/{package}/cli/main.py`（Typer のアプリやコマンドを定義するファイル）とは別物。両方あってよく、直下の `main.py` がパッケージの `main()` を呼び、そこから cli 側のアプリを動かす。
 - `main.py` は uv に依存させず、uv を使わない場合も `python main.py` で起動できるようにする（`main.py` 自身の場所を基準に `src` を検索先に加える）。
   ```python
   import sys

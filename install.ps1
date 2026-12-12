@@ -58,8 +58,15 @@ foreach ($cmd in 'git', 'python') {
 }
 foreach ($cmd in 'bash', 'jq') {
     if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
-        Write-Warning "$cmd が見つかりません。hooks が動作しません（Git for Windows と jq を入れてください: winget install jqlang.jq）。"
+        Write-Warning "$cmd が見つかりません。PostToolUse の hooks が動作しません（Git for Windows と jq を入れてください: winget install jqlang.jq）。"
     }
+}
+
+# PowerShell 7 がない PC では、hooks/*.ps1 を Windows PowerShell が動かす。既定（Restricted）では止まる
+$blocked = 'Undefined', 'Restricted', 'AllSigned'
+if (-not (Get-Command pwsh -ErrorAction SilentlyContinue) -and
+    (Get-ExecutionPolicy -Scope CurrentUser) -in $blocked -and (Get-ExecutionPolicy -Scope LocalMachine) -in $blocked) {
+    Write-Warning "PowerShell 7 がなく、スクリプトの実行が許可されていません。hooks/*.ps1 が動作しません。PowerShell 7 を入れる（winget install Microsoft.PowerShell）か、Set-ExecutionPolicy -Scope CurrentUser RemoteSigned を実行してください。"
 }
 
 New-Item -ItemType Directory -Force $ClaudeHome | Out-Null
@@ -73,6 +80,9 @@ $docsSrc = Join-Path $Src 'docs'
 Get-ChildItem $docsSrc -Recurse -File | ForEach-Object {
     $rel = $_.FullName.Substring($docsSrc.Length).TrimStart('\', '/')
     Copy-WithBackup $_.FullName (Join-Path $ClaudeHome "docs\$rel")
+}
+Get-ChildItem (Join-Path $Src 'hooks') -File | ForEach-Object {
+    Copy-WithBackup $_.FullName (Join-Path $ClaudeHome "hooks\$($_.Name)")
 }
 Get-ChildItem (Join-Path $Src 'skills') -Directory | ForEach-Object {
     $dest = Join-Path $ClaudeHome "skills\$($_.Name)"
