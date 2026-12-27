@@ -57,6 +57,13 @@ medini analyze scripts (takes precedence over common syntax, type, and test rule
 - Python: ~/.claude/docs/guidelines/project-specific/python-windows.md
 - キャラクター LoRA（画像生成モデルの学習）: ~/.claude/docs/guidelines/lora/lora-character.md
 
+## Box
+
+- Box Drive のフォルダ（`C:\BoxDrive\Box`、`ユーザーのフォルダ\Box`）を、コマンド・ファイルの道具・スクリプトで直接読み書きしない。一覧や存在の確認もしない（Box 利用規約の第 10 条(d)、第 25 条 2 項のため）。
+- Box の操作は、Box の MCP を通して行う。アップロード・変更・共有・削除の前には、対象と場所を示して了解を得る。
+- 大量のファイルをまとめて取り込んだり、分析したりしない。必要なファイルだけを開く。
+- 自作アプリから Box に保存するときは、Box の公式の API を使う。
+
 ## Quality Workflow
 
 <!--

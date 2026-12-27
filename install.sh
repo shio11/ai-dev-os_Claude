@@ -73,7 +73,7 @@ done
 if [ "$SKIP_SETTINGS" -eq 0 ]; then
   backup_if_exists "$CLAUDE_HOME/settings.json"
   home_escaped="$(printf '%s' "$CLAUDE_HOME" | sed 's/[&|]/\\&/g')"
-  sed "s|{{CLAUDE_HOME}}|$home_escaped|g" "$SRC/settings.template.json" > "$CLAUDE_HOME/settings.json"
+  sed -e "s|{{CLAUDE_HOME}}|$home_escaped|g" -e "s|{{USER_NAME}}|$(basename "$HOME")|g" "$SRC/settings.template.json" > "$CLAUDE_HOME/settings.json"
   echo "settings.json を書き込みました"
 else
   echo "settings.json はスキップしました（--skip-settings）"

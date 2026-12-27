@@ -7,7 +7,7 @@ AI DEV OS を組み込んだ Claude Code のユーザー設定（`~/.claude`）�
 | パス | 内容 | インストール先 |
 | --- | --- | --- |
 | `claude/CLAUDE.md` | グローバル指示（AI DEV OS ガイドラインの参照先） | `~/.claude/CLAUDE.md` |
-| `claude/settings.template.json` | env（`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` など）、hooks、無効化プラグイン、statusLine | `~/.claude/settings.json` |
+| `claude/settings.template.json` | env（`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` など）、hooks、無効化プラグイン、statusLine、Box Drive のフォルダを直接触らないための拒否ルール | `~/.claude/settings.json` |
 | `claude/hooks/*.ps1` | hooks のスクリプト（毎回「日本語で返す」の念押し、ガイドラインの確認、コミット前の確認） | `~/.claude/hooks/` |
 | `claude/skills/ai-dev-os-*` | `/ai-dev-os-plan` などのスキル | `~/.claude/skills/` |
 | `claude/docs/guidelines/` | プロジェクト固有ガイドライン（`python-windows.md`、`lora/`）と、AI DEV OS の補足（`ai-dev-os-supplement.md`） | `~/.claude/docs/guidelines/` |
@@ -16,6 +16,7 @@ AI DEV OS を組み込んだ Claude Code のユーザー設定（`~/.claude`）�
 | `claude/statusline.*` | ステータスライン | `~/.claude/` |
 | `claude/.ai-dev-os.yaml` | ai-dev-os CLI の構成 | `~/.claude/` |
 | `dependencies.txt` | 外部リポジトリ（ルール集・プラグイン・antivibe）とコミット | `~/.claude/docs/ai-dev-os` ほか |
+| `extras/box-mcp/` | Claude Code に Box 公式の MCP サーバーを登録する道具（Bedrock 経由など、claude.ai のコネクタを使えない環境用）。使い方は [extras/box-mcp/README.md](extras/box-mcp/README.md) | 別に `setup.ps1` で導入（`install.ps1` では入らない） |
 | `extras/memory/` | AI DEV OS ガイドラインに従うよう指示するメモリ（プロジェクト単位） | `~/.claude/projects/<project>/memory/` |
 
 ## 含めていないもの
@@ -25,6 +26,7 @@ AI DEV OS を組み込んだ Claude Code のユーザー設定（`~/.claude`）�
 マシン固有の絶対パスはプレースホルダーにしてあり、インストール時に置き換えます。
 
 - `{{CLAUDE_HOME}}`（`settings.template.json` の statusLine と hooks）→ インストール先の `.claude` フォルダ
+- `{{USER_NAME}}`（`settings.template.json` の Box Drive の拒否ルール）→ 利用者のフォルダの名前
 - `{{PROJECT_DIR}}`（`extras/memory`）→ `-ProjectDir` で指定したフォルダ
 
 ## 前提
@@ -65,7 +67,11 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -ProjectDir C:\path\to\my
 
 ## 上書きとバックアップ
 
-上書きする既存ファイルは `~/.claude/backups/ai-dev-os-install-<日時>/` に退避します。メモリは既存ファイルがあれば上書きしません。インストール後は Claude Code を再起動してください。
+上書きする既存ファイルは `~/.claude/backups/ai-dev-os-install-<日時>/` に退避します。メモリは既存ファイルがあれば上書きしません。
+
+**Bedrock 経由の PC では `-SkipSettings` を付けてください。** `settings.json` はまるごと置き換わるので、そこに書いた Bedrock の設定（`CLAUDE_CODE_USE_BEDROCK`、`AWS_PROFILE` など）が消えます。消えたときは、退避したファイルから戻せます。
+
+インストール後は Claude Code を再起動してください。
 
 ## 設定を更新したとき
 

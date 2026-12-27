@@ -97,7 +97,7 @@ if (-not $SkipSettings) {
     $target = Join-Path $ClaudeHome 'settings.json'
     Backup-IfExists $target
     $homeFwd = $ClaudeHome -replace '\\', '/'
-    $json = (Get-Content -Raw -Encoding UTF8 (Join-Path $Src 'settings.template.json')).Replace('{{CLAUDE_HOME}}', $homeFwd)
+    $json = (Get-Content -Raw -Encoding UTF8 (Join-Path $Src 'settings.template.json')).Replace('{{CLAUDE_HOME}}', $homeFwd).Replace('{{USER_NAME}}', (Split-Path $env:USERPROFILE -Leaf))
     Write-Utf8NoBom $target $json
     Write-Host "settings.json を書き込みました"
 } else {

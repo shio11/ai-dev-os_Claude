@@ -7,6 +7,26 @@
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "DISABLE_MICROCOMPACT": "0"
   },
+  "permissions": {
+    "deny": [
+      "Read(//c/BoxDrive/**)",
+      "Edit(//c/BoxDrive/**)",
+      "Read(~/Box/**)",
+      "Edit(~/Box/**)",
+      "Bash(*/c/BoxDrive*)",
+      "Bash(*:/BoxDrive*)",
+      "Bash(*:\\BoxDrive*)",
+      "Bash(*Users/{{USER_NAME}}/Box*)",
+      "Bash(*Users\\{{USER_NAME}}\\Box*)",
+      "Bash(*~/Box*)",
+      "PowerShell(*:/BoxDrive*)",
+      "PowerShell(*:\\BoxDrive*)",
+      "PowerShell(*Users/{{USER_NAME}}/Box*)",
+      "PowerShell(*Users\\{{USER_NAME}}\\Box*)",
+      "PowerShell(*USERPROFILE\\Box*)",
+      "PowerShell(*~\\Box*)"
+    ]
+  },
   "enabledPlugins": {
     "data@inline": false,
     "data@synced": false,
