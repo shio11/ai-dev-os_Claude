@@ -1,0 +1,53 @@
+{
+  "allow": [
+    "mcp__box__who_am_i",
+    "mcp__box__get_file_content",
+    "mcp__box__get_file_details",
+    "mcp__box__get_file_preview",
+    "mcp__box__get_preview_page",
+    "mcp__box__get_folder_details",
+    "mcp__box__get_metadata_template_schema",
+    "mcp__box__get_web_link_details",
+    "mcp__box__list_file_comments",
+    "mcp__box__list_file_versions",
+    "mcp__box__list_folder_content_by_folder_id",
+    "mcp__box__list_item_collaborations",
+    "mcp__box__list_metadata_templates",
+    "mcp__box__list_tasks",
+    "mcp__box__search_files_keyword",
+    "mcp__box__search_files_metadata",
+    "mcp__box__search_folders_by_name"
+  ],
+  "ask": [
+    "mcp__box__add_*",
+    "mcp__box__ai_*",
+    "mcp__box__copy_*",
+    "mcp__box__create_*",
+    "mcp__box__delete_*",
+    "mcp__box__get_download_url",
+    "mcp__box__get_upload_url",
+    "mcp__box__move_*",
+    "mcp__box__promote_*",
+    "mcp__box__set_*",
+    "mcp__box__update_*",
+    "mcp__box__upload_*"
+  ],
+  "deny": [
+    "Read(//c/BoxDrive/**)",
+    "Edit(//c/BoxDrive/**)",
+    "Read(~/Box/**)",
+    "Edit(~/Box/**)",
+    "Bash(*/c/BoxDrive*)",
+    "Bash(*:/BoxDrive*)",
+    "Bash(*:\\BoxDrive*)",
+    "Bash(*Users/{{USER_NAME}}/Box*)",
+    "Bash(*Users\\{{USER_NAME}}\\Box*)",
+    "Bash(*~/Box*)",
+    "PowerShell(*:/BoxDrive*)",
+    "PowerShell(*:\\BoxDrive*)",
+    "PowerShell(*Users/{{USER_NAME}}/Box*)",
+    "PowerShell(*Users\\{{USER_NAME}}\\Box*)",
+    "PowerShell(*USERPROFILE\\Box*)",
+    "PowerShell(*~\\Box*)"
+  ]
+}
